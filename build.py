@@ -6,6 +6,7 @@ HIRAGANA_TO_KATAKANA = {"ぁ":"ァ","あ":"ア","ぃ":"ィ","い":"イ","ぅ":"�
 FONTS = {
     "src/NotoSansJP-VariableFont_wght.ttf": "out/NotoSansJPAllKatakana.ttf",
     "src/YujiSyuku-Regular.ttf": "out/YujiSyukuAllKatakana.ttf",
+    "src/KleeOne-Regular.ttf": "out/KleeOneAllKatakana.ttf"
 }
 NAME_REPLACEMENTS = {
     "Noto Sans JP": "Noto Sans JP All Katakana",
