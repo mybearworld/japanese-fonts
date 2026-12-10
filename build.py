@@ -6,13 +6,16 @@ HIRAGANA_TO_KATAKANA = {"ぁ":"ァ","あ":"ア","ぃ":"ィ","い":"イ","ぅ":"�
 FONTS = {
     "src/NotoSansJP-VariableFont_wght.ttf": "out/NotoSansJPAllKatakana.ttf",
     "src/YujiSyuku-Regular.ttf": "out/YujiSyukuAllKatakana.ttf",
-    "src/KleeOne-Regular.ttf": "out/KleeOneAllKatakana.ttf"
+    "src/KleeOne-Regular.ttf": "out/KleeOneAllKatakana.ttf",
+    "src/WDXLLubrifontJPN-Regular.ttf": "out/WDXLLubrifontJPNAllKatakana.ttf"
 }
 NAME_REPLACEMENTS = {
     "Noto Sans JP": "Noto Sans JP All Katakana",
     "NotoSansJP": "NotoSansJPAllKatakana",
     "Yuji Syuku": "Yuji Syuku All Katakana",
     "YujiSyuku": "YujiSyukuAllKatakana",
+    "WDXL Lubrifont JP N": "WDXL Lubrifont JP N All Katakana",
+    "WDXLLubrifontJPN": "WDXLLubrifontJPNAllKatakana",
 }
 
 
@@ -23,10 +26,16 @@ def glyph_name(glyph: str) -> str:
 def handle(source: str, dest: str):
     font = TTFont(source)
     glyf, gvar, name, hmtx = font["glyf"], font.get("gvar"), font["name"], font["hmtx"]
+    cmap = font.getBestCmap()
+    if not cmap:
+        raise ValueError("No cmap")
 
     wanted_glyphs = set()
     for hiragana, katakana in HIRAGANA_TO_KATAKANA.items():
-        ghiragana, gkatakana = glyph_name(hiragana), glyph_name(katakana)
+        ghiragana = cmap.get(ord(hiragana))
+        gkatakana = cmap.get(ord(katakana))
+        if ghiragana is None or gkatakana is None:
+            continue
         wanted_glyphs.add(ghiragana)
         glyf[ghiragana] = copy.deepcopy(glyf[gkatakana])
         if gvar is not None:
