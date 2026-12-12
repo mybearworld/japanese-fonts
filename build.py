@@ -7,7 +7,8 @@ FONTS = {
     "src/NotoSansJP-VariableFont_wght.ttf": "out/NotoSansJPAllKatakana.ttf",
     "src/YujiSyuku-Regular.ttf": "out/YujiSyukuAllKatakana.ttf",
     "src/KleeOne-Regular.ttf": "out/KleeOneAllKatakana.ttf",
-    "src/WDXLLubrifontJPN-Regular.ttf": "out/WDXLLubrifontJPNAllKatakana.ttf"
+    "src/WDXLLubrifontJPN-Regular.ttf": "out/WDXLLubrifontJPNAllKatakana.ttf",
+    "src/851tegaki_zatsu_normal_0883.ttf": "out/851TegakiZatsuAllKatakana.ttf"
 }
 NAME_REPLACEMENTS = {
     "Noto Sans JP": "Noto Sans JP All Katakana",
@@ -16,6 +17,7 @@ NAME_REPLACEMENTS = {
     "YujiSyuku": "YujiSyukuAllKatakana",
     "WDXL Lubrifont JP N": "WDXL Lubrifont JP N All Katakana",
     "WDXLLubrifontJPN": "WDXLLubrifontJPNAllKatakana",
+    "851tegakizatsu": "851tegakizatsuAllKatakana"
 }
 
 
