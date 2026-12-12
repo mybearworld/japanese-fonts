@@ -1,1 +1,1 @@
-Modified versions of Noto Sans JP and Yuji Syuku that replace Hiragana with Katakana.
+Modified versions of some Japanese fonts that replace Hiragana with Katakana.
